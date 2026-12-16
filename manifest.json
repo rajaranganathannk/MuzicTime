@@ -1,0 +1,19 @@
+{
+  "name": "MuzicTime",
+  "short_name": "MuzicTime",
+  "description": "Personal & shared lossless music player",
+  "start_url": "/muzictime/",
+  "scope": "/muzictime/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0b0e",
+  "theme_color": "#0c0b0e",
+  "icons": [
+    {
+      "src": "/muzictime/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
