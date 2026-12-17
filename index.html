@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -2248,17 +2248,33 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       } catch (_) {}
     }
 
-    function playSongById(id) {
+    let activeBlobUrl = null;
+    async function playSongById(id) {
       const song = songs.find(s => s.id === id);
       if (!song) return;
       currentSong = song;
       const src = fileUrl(song, 'audio');
       if (src) {
-        audio.src = src;
+        let playUrl = src;
+        if ('caches' in window) {
+          try {
+            const cache = await caches.open('muzictime-offline-audio');
+            const hit = await cache.match(src);
+            if (hit) {
+              const blob = await hit.blob();
+              if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+              activeBlobUrl = URL.createObjectURL(blob);
+              playUrl = activeBlobUrl;
+            }
+          } catch (_) {}
+        }
+        audio.src = playUrl;
         audio.play().catch(() => {});
       }
       recordSongPlay(song);
-      if (likedIds.includes(song.id)) cacheAudioOffline(song);
+      if (likedIds.includes(song.id) && !offlineIds.includes(song.id)) {
+        cacheAudioOffline(song).then(() => renderAll());
+      }
       renderAll();
     }
 
@@ -2371,8 +2387,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
           status: 200,
           headers: { 'Content-Type': blob.type || 'audio/mpeg' }
         });
-        await cache.put(new Request(url, { mode: 'same-origin' }), cleanResp);
-        await cache.put(url, cleanResp.clone());
+        await cache.put(url, cleanResp);
         if (!offlineIds.includes(song.id)) {
           offlineIds.push(song.id);
           localStorage.setItem('muzictime_offline_ids', JSON.stringify(offlineIds));
@@ -4046,63 +4061,6 @@ document.addEventListener("click", () => {
   setTimeout(paintNow, 300);
 });
 });
-})();
-</script>
-
-
-<script id="muzictime-v54-script">
-(() => {
-  let deferredPrompt = null;
-
-  function isAppInstalled() {
-    return window.matchMedia("(display-mode: standalone)").matches
-      || window.matchMedia("(display-mode: fullscreen)").matches
-      || window.navigator.standalone === true;
-  }
-
-  function ensureInstallBtn() {
-    let btn = document.getElementById("muzic-install-app-btn");
-    if (!btn) {
-      btn = document.createElement("button");
-      btn.id = "muzic-install-app-btn";
-      btn.type = "button";
-      btn.textContent = "⬇ Install App";
-      document.body.appendChild(btn);
-
-      btn.addEventListener("click", async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const choice = await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          if (choice && choice.outcome === "accepted") {
-            btn.style.display = "none";
-          }
-        } else {
-          alert("To install MuzicTime: open your browser menu (⋮) and tap 'Install app' or 'Add to Home screen'.");
-        }
-      });
-    }
-    return btn;
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const btn = ensureInstallBtn();
-    if (isAppInstalled()) {
-      btn.style.display = "none";
-      return;
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (!isAppInstalled()) btn.style.display = "inline-flex";
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredPrompt = null;
-      btn.style.display = "none";
-    });
-  });
 })();
 </script>
 
