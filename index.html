@@ -1892,191 +1892,8 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
 
   <audio id="audioPlayer" preload="metadata"></audio>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-(() => {
-  const SB_URL = "https://xeohczymjvsltzdqnpoz.supabase.co";
-  const SB_KEY = "sb_publishable_EeYcBZBrE2LWJZtpf4CwgA_Tb3-Td2z";
-  const BUCKET = "muzictime-media";
-  const sb = window.supabase.createClient(SB_URL, SB_KEY);
-  window._muzicSb = sb;
-
-  function mediaUrl(id, val) {
-    if (!val) return "";
-    if (/^https?:\/\//i.test(val)) return val;
-    return `${SB_URL}/storage/v1/object/public/${BUCKET}/${id}/${encodeURIComponent(val)}`;
-  }
-
-  function normTrack(r) {
-    if (!r) return r;
-    return {
-      ...r,
-      collectionId: "tracks",
-      audio: mediaUrl(r.id, r.audio),
-      cover: mediaUrl(r.id, r.cover),
-      listeners: Array.isArray(r.listeners) ? r.listeners : []
-    };
-  }
-
-  function jsonRes(obj, status = 200) {
-    return new Response(JSON.stringify(obj), {
-      status,
-      headers: { "Content-Type": "application/json" }
-    });
-  }
-
-  function userRec(u) {
-    const m = (u && u.user_metadata) || {};
-    return {
-      id: u.id,
-      email: u.email,
-      name: m.name || (u.email ? u.email.split("@")[0] : "User"),
-      liked_songs: Array.isArray(m.liked_songs) ? m.liked_songs : [],
-      playback_state: m.playback_state || null
-    };
-  }
-
-  const origFetch = window.fetch.bind(window);
-  window.fetch = async (input, init = {}) => {
-    const url = typeof input === "string" ? input : (input && input.url) || "";
-    const method = (init.method || (typeof input !== "string" && input.method) || "GET").toUpperCase();
-
-    // 1. Tracks collection
-    const trackMatch = url.match(/\/api\/collections\/tracks\/records(?:\/([^/?#]+))?/);
-    if (trackMatch) {
-      const recId = trackMatch[1];
-      try {
-        if (method === "GET" && !recId) {
-          const { data, error } = await sb.from("tracks").select("*").order("created", { ascending: false });
-          if (error) return jsonRes({ message: error.message }, 400);
-          return jsonRes({ items: (data || []).map(normTrack) });
-        }
-
-        if (method === "POST" && !recId && init.body instanceof FormData) {
-          const fd = init.body;
-          const id = crypto.randomUUID().replace(/-/g, "").slice(0, 15);
-          const audioFile = fd.get("audio");
-          const coverFile = fd.get("cover");
-
-          let audioUrl = "";
-          if (audioFile && audioFile.name) {
-            const aPath = `${id}/${audioFile.name}`;
-            const { error: aErr } = await sb.storage.from(BUCKET).upload(aPath, audioFile, { upsert: true });
-            if (aErr) return jsonRes({ message: aErr.message }, 400);
-            audioUrl = sb.storage.from(BUCKET).getPublicUrl(aPath).data.publicUrl;
-          }
-
-          let coverUrl = "";
-          if (coverFile && coverFile.name) {
-            const cPath = `${id}/${coverFile.name}`;
-            const { error: cErr } = await sb.storage.from(BUCKET).upload(cPath, coverFile, { upsert: true });
-            if (cErr) return jsonRes({ message: cErr.message }, 400);
-            coverUrl = sb.storage.from(BUCKET).getPublicUrl(cPath).data.publicUrl;
-          }
-
-          const row = {
-            id,
-            title: String(fd.get("title") || ""),
-            artist: String(fd.get("artist") || ""),
-            category: String(fd.get("category") || "Other"),
-            audio: audioUrl,
-            cover: coverUrl,
-            file_hash: String(fd.get("file_hash") || ""),
-            uploaded_by: String(fd.get("uploaded_by") || ""),
-            play_count: 0,
-            listeners: []
-          };
-
-          let { data, error } = await sb.from("tracks").insert(row).select().single();
-          if (error) {
-            const minimal = { id, title: row.title, artist: row.artist, audio: audioUrl, cover: coverUrl, play_count: 0 };
-            ({ data, error } = await sb.from("tracks").insert(minimal).select().single());
-          }
-          if (error) return jsonRes({ message: error.message }, 400);
-          return jsonRes(normTrack(data));
-        }
-
-        if (method === "PATCH" && recId) {
-          let patch = {};
-          if (init.body instanceof FormData) {
-            const fd = init.body;
-            if (fd.has("title")) patch.title = String(fd.get("title") || "");
-            if (fd.has("artist")) patch.artist = String(fd.get("artist") || "");
-            if (fd.has("category")) patch.category = String(fd.get("category") || "Other");
-            const coverFile = fd.get("cover");
-            if (coverFile && coverFile.name) {
-              const cPath = `${recId}/${coverFile.name}`;
-              const { error: cErr } = await sb.storage.from(BUCKET).upload(cPath, coverFile, { upsert: true });
-              if (!cErr) patch.cover = sb.storage.from(BUCKET).getPublicUrl(cPath).data.publicUrl;
-            }
-          } else if (typeof init.body === "string") {
-            patch = JSON.parse(init.body || "{}");
-          }
-
-          let { data, error } = await sb.from("tracks").update(patch).eq("id", recId).select().single();
-          if (error && patch.listeners !== undefined) {
-            delete patch.listeners;
-            ({ data, error } = await sb.from("tracks").update(patch).eq("id", recId).select().single());
-          }
-          if (error) return jsonRes({ message: error.message }, 400);
-          return jsonRes(normTrack(data));
-        }
-      } catch (e) {
-        return jsonRes({ message: e.message || "Supabase tracks error" }, 500);
-      }
-    }
-
-    // 2. Users & Auth
-    if (url.includes("/api/collections/users/auth-with-password") && method === "POST") {
-      const body = JSON.parse(init.body || "{}");
-      const { data, error } = await sb.auth.signInWithPassword({
-        email: body.identity,
-        password: body.password
-      });
-      if (error) return jsonRes({ message: error.message }, 400);
-      return jsonRes({ token: data.session.access_token, record: userRec(data.user) });
-    }
-
-    const userMatch = url.match(/\/api\/collections\/users\/records(?:\/([^/?#]+))?/);
-    if (userMatch) {
-      const uid = userMatch[1];
-      if (method === "POST" && !uid) {
-        const body = JSON.parse(init.body || "{}");
-        const { data, error } = await sb.auth.signUp({
-          email: body.email,
-          password: body.password,
-          options: { data: { name: body.name || body.email.split("@")[0], liked_songs: [] } }
-        });
-        if (error) return jsonRes({ message: error.message }, 400);
-        return jsonRes(userRec(data.user));
-      }
-
-      if (method === "GET" && uid) {
-        const { data, error } = await sb.auth.getUser();
-        if (error || !data.user) return jsonRes({ message: "Not signed in" }, 401);
-        return jsonRes(userRec(data.user));
-      }
-
-      if (method === "PATCH" && uid) {
-        const body = JSON.parse(init.body || "{}");
-        const meta = {};
-        if (body.name !== undefined) meta.name = body.name;
-        if (body.liked_songs !== undefined) meta.liked_songs = body.liked_songs;
-        if (body.playback_state !== undefined) meta.playback_state = body.playback_state;
-        const upd = { data: meta };
-        if (body.password) upd.password = body.password;
-        const { data, error } = await sb.auth.updateUser(upd);
-        if (error) return jsonRes({ message: error.message }, 400);
-        return jsonRes(userRec(data.user));
-      }
-    }
-
-    return origFetch(input, init);
-  };
-})();
-</script>
-<script>
-    const BASE = location.pathname.startsWith('/muzictime') ? '/muzictime' : '';
+  <script>
+    const BASE = '/muzictime';
     const COLLECTION = 'tracks';
     const audio = document.getElementById('audioPlayer');
 
@@ -2107,7 +1924,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
     }
     function fileUrl(rec, field) {
-      if (!rec || !rec[field]) return ''; if (/^https?:\/\//i.test(rec[field])) return rec[field];
+      if (!rec || !rec[field]) return '';
       return `${BASE}/api/files/${rec.collectionId || COLLECTION}/${rec.id}/${encodeURIComponent(rec[field])}`;
     }
     function fmtTime(sec) {
@@ -2697,11 +2514,6 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         const sameMeta = nTitle && normStr(s.title) === nTitle && (!nArtist || normStr(s.artist) === nArtist);
         return sameHash || sameMeta;
       });
-    }
-
-    function confirmDifferentSong() {
-      allowDupOverride = true;
-      submitSongForm();
     }
 
     async function submitSongForm() {
@@ -3315,7 +3127,6 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       src.connect(analyser);
       analyser.connect(audioCtx.destination);
       sourceAttached = true;
-      window.__muzicSharedAnalyser = { ctx: audioCtx, analyser, bins: freqData };
     } catch (_) {}
   }
 
@@ -3428,7 +3239,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       if (String(rawCover).startsWith('http') || String(rawCover).startsWith('data:') || String(rawCover).startsWith('/')) {
         coverUrl = String(rawCover);
       } else if (typeof BASE !== 'undefined' && found.id) {
-        coverUrl = `${BASE}/api/files/${found.collectionId || 'tracks'}/${found.id}/${rawCover}`;
+        coverUrl = `${BASE}/api/files/${found.collectionId || 'songs'}/${found.id}/${rawCover}`;
       }
     }
 
@@ -4748,7 +4559,7 @@ if (typeof fileUrl === "function") {
 if (typeof song.audio === "string" && song.audio) {
   if (/^(https?:\/\/|data:|blob:|\/)/i.test(song.audio)) return song.audio;
   if (typeof BASE !== "undefined" && song.id) {
-    return `${BASE}/api/files/${song.collectionId || "tracks"}/${song.id}/${song.audio}`;
+    return `${BASE}/api/files/${song.collectionId || "songs"}/${song.id}/${song.audio}`;
   }
 }
 return "";
@@ -5810,14 +5621,6 @@ setInterval(() => {
   function bindAudio() {
     const audio = document.querySelector("audio");
     if (!audio) return;
-    if (window.__muzicSharedAnalyser && window.__muzicSharedAnalyser.analyser) {
-      ctx = window.__muzicSharedAnalyser.ctx;
-      analyser = window.__muzicSharedAnalyser.analyser;
-      bins = window.__muzicSharedAnalyser.bins;
-      if (ctx && ctx.state === "suspended" && !audio.paused) ctx.resume().catch(() => {});
-      wiredAudio = audio;
-      return;
-    }
     try {
       // crossOrigin removed to prevent audio load stall
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -5972,18 +5775,19 @@ if (btn) {
 }
 
 function wireUltraTriggers() {
-if (window.__mtV106Delegated) return;
-window.__mtV106Delegated = true;
-document.addEventListener("click", e => {
-  const topBtn = e.target && e.target.closest ? e.target.closest("#mt-v92-top-ultra-btn") : null;
-  if (!topBtn) return;
-  const stage = document.getElementById("mt-v81-center-stage");
-  if (!stage) return;
-  e.preventDefault();
-  e.stopPropagation();
-  e.stopImmediatePropagation();
-  applyStageState(stage);
-}, true);
+const stage = document.getElementById("mt-v81-center-stage");
+if (!stage) return;
+
+let topBtn = stage.querySelector("#mt-v92-top-ultra-btn");
+if (topBtn && !topBtn.dataset.mtV106Bound) {
+  topBtn.dataset.mtV106Bound = "1";
+  topBtn.addEventListener("click", e => {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    applyStageState(stage);
+  }, true);
+}
 }
 
 function keepBlackBg() {
@@ -6013,7 +5817,7 @@ const mo = new MutationObserver(() => {
   wireUltraTriggers();
   keepBlackBg();
 });
-// mo.observe disabled to prevent style mutation loop on desktop
+mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "style"] });
 setInterval(keepBlackBg, 250);
 }
 
@@ -6041,66 +5845,5 @@ init();
 })();
 </script>
 <script id="muzictime-v116-script">(async()=>{window.__muzicVersion="1.16";const hide=()=>{const g=document.getElementById("globalLoader");if(g){g.classList.remove("open");g.style.display="none";}};hide();try{const r=await fetch("/muzictime/api/collections/tracks/records?perPage=200&sort=-created",{cache:"no-store"});if(r.ok){const d=await r.json();const items=(d.items||[]).filter(x=>x&&x.id&&(x.title||x.audio));if(items.length&&typeof songs!=="undefined"){songs=items;try{localStorage.setItem("muzictime_songs_cache",JSON.stringify(songs));}catch(_){}if(typeof renderAll==="function")renderAll();}}}catch(_){}hide();setInterval(hide,1000);})();</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </body>
 </html>
