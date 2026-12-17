@@ -1954,7 +1954,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       updateAccountBadge();
 
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register(`${BASE}/sw.js`, { scope: `${BASE}/` }).catch(() => {});
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => console.error('SW failed:', err));
       }
 
       showLoading(true, 'Loading songs...');
