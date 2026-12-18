@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MuzicTime</title>
-  <link rel="manifest" href="/muzictime/manifest.json" />
-  <link rel="icon" href="/muzictime/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#000000" />
   <style>
     :root {
@@ -3546,46 +3546,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       || window.navigator.standalone === true;
   }
 
-  // 1. Install App button (Phone & Laptop, hidden when installed)
-  function setupInstallButton() {
-    if (isAppInstalled()) return;
-    let btn = document.getElementById('muzic-install-btn');
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.id = 'muzic-install-btn';
-      btn.type = 'button';
-      btn.textContent = '⬇ Download App';
-      document.body.appendChild(btn);
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      if (!isAppInstalled()) btn.classList.add('visible');
-    });
-
-    window.addEventListener('appinstalled', () => {
-      deferredInstallPrompt = null;
-      btn.classList.remove('visible');
-    });
-
-    btn.addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice.catch(() => ({}));
-        if (choice && choice.outcome === 'accepted') btn.classList.remove('visible');
-        deferredInstallPrompt = null;
-      } else {
-        alert('To install MuzicTime: open your browser menu (⋮ or Share) and tap "Install app" or "Add to Home Screen".');
-      }
-    });
-
-    // Show fallback button on mobile/desktop browsers if not installed
-    setTimeout(() => {
-      if (!isAppInstalled()) btn.classList.add('visible');
-    }, 1500);
-  }
-
+  
   // 2. Notification bar / Lock screen controls via Media Session API
   function updateMediaSession(song, audioEl) {
     if (!('mediaSession' in navigator) || !song) return;
