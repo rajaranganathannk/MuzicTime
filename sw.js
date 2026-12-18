@@ -1,31 +1,25 @@
-﻿const CACHE_NAME = "muzictime-shell-v119";
-const OFFLINE_AUDIO_CACHE = "muzictime-offline-audio";
-const SHELL_URLS = ["/", "/index.html", "/manifest.json", "/icon.svg"];
+const CACHE_NAME = "muzictime-shell-v117";
+const SHELL_URLS = [
+  "/muzictime/",
+  "/muzictime/index.html",
+  "/muzictime/manifest.json",
+  "/muzictime/icon.svg"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      // Cache each file individually so one missing/redirected file never breaks install
-      await Promise.allSettled(
-        SHELL_URLS.map((url) =>
-          fetch(url, { cache: "reload" })
-            .then((res) => (res && res.ok ? cache.put(url, res) : null))
-            .catch(() => {})
-        )
-      );
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_URLS))
   );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
+    caches.keys()
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k !== CACHE_NAME && k !== OFFLINE_AUDIO_CACHE)
+            .filter((k) => k !== CACHE_NAME && k !== "muzictime-offline-audio")
             .map((k) => caches.delete(k))
         )
       )
@@ -35,41 +29,23 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || req.redirect === "manual") return;
 
   const url = new URL(req.url);
 
-  // Let Supabase API & Storage stream directly
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
-    return;
-  }
-
-  // App navigation (opening MuzicTime while offline)
-  if (req.mode === "navigate") {
+  if (url.pathname.startsWith("/muzictime/api/files/")) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
-          }
-          return res;
-        })
-        .catch(async () => {
-          const cache = await caches.open(CACHE_NAME);
-          return (
-            (await cache.match("/")) ||
-            (await cache.match("/index.html")) ||
-            (await caches.match(req, { ignoreSearch: true }))
-          );
-        })
+      fetch(req).catch(() => caches.match(req, { ignoreSearch: true }))
     );
     return;
   }
 
-  // Local static assets (manifest, icon, etc.)
+  if (url.pathname.startsWith("/muzictime/api/") || url.pathname.startsWith("/api/")) {
+    return;
+  }
+
   event.respondWith(
-    fetch(req)
+    fetch(req, { redirect: "follow" })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
@@ -77,6 +53,8 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }))
+      .catch(() =>
+        caches.match(req).then((hit) => hit || caches.match("/muzictime/"))
+      )
   );
 });
