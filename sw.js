@@ -1,35 +1,14 @@
-﻿const CACHE_NAME = "muzictime-shell-v119";
-const OFFLINE_AUDIO_CACHE = "muzictime-offline-audio";
-const SHELL_URLS = ["/", "/index.html", "/manifest.json", "/icon.svg"];
+const CACHE_NAME = "muzictime-shell-v116";
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(async (cache) => {
-      // Cache each file individually so one missing/redirected file never breaks install
-      await Promise.allSettled(
-        SHELL_URLS.map((url) =>
-          fetch(url, { cache: "reload" })
-            .then((res) => (res && res.ok ? cache.put(url, res) : null))
-            .catch(() => {})
-        )
-      );
-    })
-  );
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k !== CACHE_NAME && k !== OFFLINE_AUDIO_CACHE)
-            .map((k) => caches.delete(k))
-        )
-      )
-      .then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -38,45 +17,11 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-
-  // Let Supabase API & Storage stream directly
-  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
+  if (url.pathname.startsWith("/api/") || req.redirect === "manual") {
     return;
   }
 
-  // App navigation (opening MuzicTime while offline)
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
-          }
-          return res;
-        })
-        .catch(async () => {
-          const cache = await caches.open(CACHE_NAME);
-          return (
-            (await cache.match("/")) ||
-            (await cache.match("/index.html")) ||
-            (await caches.match(req, { ignoreSearch: true }))
-          );
-        })
-    );
-    return;
-  }
-
-  // Local static assets (manifest, icon, etc.)
   event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      })
-      .catch(() => caches.match(req, { ignoreSearch: true }))
+    fetch(req, { redirect: "follow" }).catch(() => caches.match(req))
   );
 });
