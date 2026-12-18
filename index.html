@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MuzicTime</title>
-  <link rel="manifest" href="/muzictime/manifest.json" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/muzictime/icon.svg" type="image/svg+xml" />
   <meta name="theme-color" content="#000000" />
   <style>
@@ -2136,7 +2136,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       updateAccountBadge();
 
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register(`${BASE}/sw.js`, { scope: `${BASE}/` }).catch(() => {});
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
       }
 
       showLoading(true, 'Loading songs...');
