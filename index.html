@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -1738,7 +1738,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       <div class="brand-badge" id="userAvatarBtn" title="Account">M</div>
       <span class="brand-title">MuzicTime</span>
       <div class="search-box">
-        <span>🔍</span>
+        <span>??</span>
         <input id="searchInput" type="search" placeholder="What song or artist do you want?" oninput="renderAll()" />
       </div>
       <div class="top-actions">
@@ -1770,7 +1770,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         <span>Now Playing</span>
         <span class="section-sub">Autoplay: ON</span>
       </div>
-      <div class="np-art" id="rightArt">🎵</div>
+      <div class="np-art" id="rightArt">??</div>
       <div class="np-box">
         <div class="np-label" id="rightStatus">Ready</div>
         <div style="font-weight:800;font-size:1.02rem;" id="rightTitle">Select a track</div>
@@ -1784,19 +1784,19 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
 
     <footer class="player-bar">
       <div class="now-info">
-        <div class="lib-thumb" id="barArt">🎵</div>
+        <div class="lib-thumb" id="barArt">??</div>
         <div class="lib-meta">
           <div class="lib-name" id="barTitle">No song playing</div>
           <div class="lib-sub" id="barArtist">Choose a track to start</div>
         </div>
-        <button class="icon-btn" id="barLikeBtn" onclick="toggleCurrentLike()" title="Like / Offline">♥</button>
+        <button class="icon-btn" id="barLikeBtn" onclick="toggleCurrentLike()" title="Like / Offline">?</button>
       </div>
 
       <div class="transport">
         <div class="ctrl-row">
-          <button class="icon-btn" onclick="prevTrack()" title="Previous">⏮</button>
-          <button class="main-play" id="mainPlayBtn" onclick="togglePlay()">▶</button>
-          <button class="icon-btn" onclick="nextTrack()" title="Next">⏭</button>
+          <button class="icon-btn" onclick="prevTrack()" title="Previous">?</button>
+          <button class="main-play" id="mainPlayBtn" onclick="togglePlay()">?</button>
+          <button class="icon-btn" onclick="nextTrack()" title="Next">?</button>
         </div>
         <div class="seek-row">
           <span id="curTime">0:00</span>
@@ -1813,17 +1813,17 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
   </div>
 
   <nav class="mobile-nav">
-    <button class="m-tab active" id="mTabHome" onclick="switchView('home')"><span>🏠</span><span>Home</span></button>
-    <button class="m-tab" id="mTabSearch" onclick="document.getElementById('searchInput').focus()"><span>🔍</span><span>Search</span></button>
-    <button class="m-tab" id="mTabUpload" onclick="openUploadModal()"><span>➕</span><span>Upload</span></button>
-    <button class="m-tab" id="mTabAccount" onclick="switchView('account')"><span>👤</span><span>Account</span></button>
+    <button class="m-tab active" id="mTabHome" onclick="switchView('home')"><span>??</span><span>Home</span></button>
+    <button class="m-tab" id="mTabSearch" onclick="document.getElementById('searchInput').focus()"><span>??</span><span>Search</span></button>
+    <button class="m-tab" id="mTabUpload" onclick="openUploadModal()"><span>?</span><span>Upload</span></button>
+    <button class="m-tab" id="mTabAccount" onclick="switchView('account')"><span>??</span><span>Account</span></button>
   </nav>
 
   <div class="modal-backdrop" id="songModal" onclick="if(event.target===this)closeSongModal()">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="songModalTitle">Upload Song</h3>
-        <button class="icon-btn" onclick="closeSongModal()">✕</button>
+        <button class="icon-btn" onclick="closeSongModal()">?</button>
       </div>
       <div class="field">
         <label>Song Title *</label>
@@ -1868,7 +1868,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 id="authModalTitle">Sign In to MuzicTime</h3>
-        <button class="icon-btn" onclick="closeAuthModal()">✕</button>
+        <button class="icon-btn" onclick="closeAuthModal()">?</button>
       </div>
       <div style="display:flex;gap:8px;">
         <button class="mini-chip active" id="modeLoginBtn" onclick="setAuthMode('login')">Login</button>
@@ -2039,7 +2039,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         const active = currentSong && currentSong.id === s.id ? 'active' : '';
         return `
           <button class="lib-row ${active}" onclick="playSongById('${s.id}')">
-            <div class="lib-thumb">${art ? `<img src="${esc(art)}" alt="" />` : '🎵'}</div>
+            <div class="lib-thumb">${art ? `<img src="${esc(art)}" alt="" />` : '??'}</div>
             <div class="lib-meta">
               <div class="lib-name">${esc(s.title || 'Untitled Track')}</div>
               <div class="lib-sub">${esc(s.artist || 'Unknown Artist')}</div>
@@ -2058,14 +2058,14 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         return `
           <div class="song-card" onclick="playSongById('${s.id}')">
             <div class="cover-wrap">
-              ${art ? `<img src="${esc(art)}" alt="${esc(s.title)}" />` : '🎶'}
-              <button class="play-float" onclick="event.stopPropagation();playSongById('${s.id}')" title="Play">▶</button>
+              ${art ? `<img src="${esc(art)}" alt="${esc(s.title)}" />` : '??'}
+              <button class="play-float" onclick="event.stopPropagation();playSongById('${s.id}')" title="Play">?</button>
             </div>
             <div class="song-title">${esc(s.title || 'Untitled Track')}</div>
             <div class="song-artist">${esc(s.artist || 'Unknown Artist')}</div>
             <div class="card-foot">
-              <span class="section-sub">${offlineIds.includes(s.id) ? 'Offline ✓' : 'Stream'}</span>
-              <button class="icon-btn ${liked ? 'liked' : ''}" onclick="event.stopPropagation();toggleLike('${s.id}')" title="Like & Save Offline">♥</button>
+              <span class="section-sub">${offlineIds.includes(s.id) ? 'Offline ?' : 'Stream'}</span>
+              <button class="icon-btn ${liked ? 'liked' : ''}" onclick="event.stopPropagation();toggleLike('${s.id}')" title="Like & Save Offline">?</button>
             </div>
           </div>`;
       }).join('') + `</div>`;
@@ -2084,13 +2084,13 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         return `
           <div class="famous-row ${active}" onclick="playSongById('${s.id}')">
             <div class="famous-rank">${index + 1}</div>
-            <div class="famous-thumb">${art ? `<img src="${esc(art)}" alt="" />` : '🎵'}</div>
+            <div class="famous-thumb">${art ? `<img src="${esc(art)}" alt="" />` : '??'}</div>
             <div class="famous-meta">
               <div class="famous-title">${esc(s.title || 'Untitled Track')}</div>
               <div class="famous-sub">${esc(s.artist || 'Unknown Artist')}</div>
             </div>
             
-            <button class="icon-btn ${liked ? 'liked' : ''}" onclick="event.stopPropagation();toggleLike('${s.id}')" title="Like & Save Offline">♥</button>
+            <button class="icon-btn ${liked ? 'liked' : ''}" onclick="event.stopPropagation();toggleLike('${s.id}')" title="Like & Save Offline">?</button>
           </div>`;
       }).join('') + `</div>`;
     }
@@ -2108,11 +2108,11 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       const folderTiles = `
         <div class="quick-grid">
           <button class="quick-tile ${folderMode === 'fav' ? 'active' : ''}" onclick="selectFolderMode('fav')">
-            <div class="quick-art" style="background:linear-gradient(135deg,#4338ca,#9333ea);">♥</div>
+            <div class="quick-art" style="background:linear-gradient(135deg,#4338ca,#9333ea);">?</div>
             <div class="quick-label">Liked Songs</div>
           </button>
           <button class="quick-tile ${folderMode === 'most' ? 'active' : ''}" onclick="selectFolderMode('most')">
-            <div class="quick-art" style="background:linear-gradient(135deg,#047857,#1db954);">🔥</div>
+            <div class="quick-art" style="background:linear-gradient(135deg,#047857,#1db954);">??</div>
             <div class="quick-label">Most Heard</div>
           </button>
         </div>`;
@@ -2127,7 +2127,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         ${folderTiles}
         <div class="section-hdr">
           <div style="display:flex;align-items:center;gap:10px;">
-            ${folderMode !== 'all' ? `<button class="pill-btn" style="padding:5px 12px;font-size:0.8rem;" onclick="selectFolderMode('all')">← Back</button>` : ''}
+            ${folderMode !== 'all' ? `<button class="pill-btn" style="padding:5px 12px;font-size:0.8rem;" onclick="selectFolderMode('all')">? Back</button>` : ''}
             <div class="section-title">${jumpTitle}</div>
           </div>
           <div class="section-sub">${jumpList.length} track${jumpList.length === 1 ? '' : 's'}</div>
@@ -2151,7 +2151,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       document.getElementById('dynamicStage').innerHTML = `
         <div class="section-hdr">
           <div style="display:flex;align-items:center;gap:10px;">
-            <button class="pill-btn" style="padding:5px 12px;font-size:0.8rem;" onclick="switchView('home')">← Back</button>
+            <button class="pill-btn" style="padding:5px 12px;font-size:0.8rem;" onclick="switchView('home')">? Back</button>
             <div class="section-title">My Account</div>
           </div>
           <button class="pill-btn" onclick="logoutUser()">Sign Out</button>
@@ -2172,7 +2172,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
             <div class="my-song-item" onclick="openEditSongModal('${s.id}')">
               <div>
                 <div style="font-weight:700;font-size:0.92rem;">${esc(s.title || 'Untitled')}</div>
-                <div class="section-sub">${esc(s.artist || 'Unknown Artist')} • Category: <strong>${esc(s.category || 'Other')}</strong></div>
+                <div class="section-sub">${esc(s.artist || 'Unknown Artist')} � Category: <strong>${esc(s.category || 'Other')}</strong></div>
               </div>
               <span class="pill-btn" style="padding:5px 12px;font-size:0.78rem;">Edit</span>
             </div>
@@ -2443,12 +2443,12 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       { const _e = document.getElementById('rightArtist'); if (_e) _e.textContent = artist; }
       { const _e = document.getElementById('rightStatus'); if (_e) _e.textContent = currentSong ? 'Playing' : 'Ready'; }
       { const _e = document.getElementById('rightNextUp'); if (_e) _e.textContent = nextSong
-        ? `${nextSong.title} — ${nextSong.artist}`
+        ? `${nextSong.title} � ${nextSong.artist}`
         : 'Play any song to queue next track'; }
-      { const _e = document.getElementById('mainPlayBtn'); if (_e) _e.textContent = audio.paused ? '▶' : '⏸'; }
+      { const _e = document.getElementById('mainPlayBtn'); if (_e) _e.textContent = audio.paused ? '?' : '?'; }
       { const _e = document.getElementById('barLikeBtn'); if (_e) _e.classList.toggle('liked', !!(currentSong && likedIds.includes(currentSong.id))); }
 
-      const artHtml = artUrl ? `<img src="${esc(artUrl)}" alt="" />` : '🎵';
+      const artHtml = artUrl ? `<img src="${esc(artUrl)}" alt="" />` : '??';
       { const _e = document.getElementById('barArt'); if (_e) _e.innerHTML = artHtml; }
       { const _e = document.getElementById('rightArt'); if (_e) _e.innerHTML = artHtml; }
     }
@@ -2568,7 +2568,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         dupBox.className = 'dup-box open';
         dupBox.innerHTML = `
           <div><strong>Similar song found</strong> (already uploaded by ${esc(who)})</div>
-          <div style="color:var(--sub);">${esc(dup.title || 'Untitled')} — ${esc(dup.artist || 'Unknown')} (${esc(dup.category || 'Other')})</div>
+          <div style="color:var(--sub);">${esc(dup.title || 'Untitled')} � ${esc(dup.artist || 'Unknown')} (${esc(dup.category || 'Other')})</div>
           ${previewUrl ? `<audio controls preload="none" src="${esc(previewUrl)}"></audio>` : ''}
           <div>Is this the same song or a different one?</div>
           <div class="dup-actions">
@@ -3066,9 +3066,9 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
           </select>
         </label>
         <span style="max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${titleText} (${mm}:${ss})</span>
-        <button onclick="sendRemoteCommand('prev')" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:4px 7px;cursor:pointer;">⏮</button>
-        <button onclick="sendRemoteCommand('toggle')" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:4px 7px;cursor:pointer;">⏯</button>
-        <button onclick="sendRemoteCommand('next')" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:4px 7px;cursor:pointer;">⏭</button>
+        <button onclick="sendRemoteCommand('prev')" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:4px 7px;cursor:pointer;">?</button>
+        <button onclick="sendRemoteCommand('toggle')" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:4px 7px;cursor:pointer;">?</button>
+        <button onclick="sendRemoteCommand('next')" style="background:#27272a;color:#fff;border:none;border-radius:6px;padding:4px 7px;cursor:pointer;">?</button>
       `;
     }
 
@@ -3296,15 +3296,15 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
           <div class="muzic-sp-title" id="sp-title">Now Playing</div>
           <div class="muzic-sp-artist" id="sp-artist">MuzicTime</div>
         </div>
-        <span class="muzic-sp-check" title="Synced">✓</span>
+        <span class="muzic-sp-check" title="Synced">?</span>
       </div>
       <div class="muzic-sp-center">
         <div class="muzic-sp-btns">
-          <button type="button" class="muzic-sp-btn" id="sp-shuffle" title="Shuffle">🔀</button>
-          <button type="button" class="muzic-sp-btn" id="sp-prev" title="Previous">⏮</button>
-          <button type="button" class="muzic-sp-btn muzic-sp-play" id="sp-play" title="Play/Pause">▶</button>
-          <button type="button" class="muzic-sp-btn" id="sp-next" title="Next">⏭</button>
-          <button type="button" class="muzic-sp-btn" id="sp-repeat" title="Repeat">🔁</button>
+          <button type="button" class="muzic-sp-btn" id="sp-shuffle" title="Shuffle">??</button>
+          <button type="button" class="muzic-sp-btn" id="sp-prev" title="Previous">?</button>
+          <button type="button" class="muzic-sp-btn muzic-sp-play" id="sp-play" title="Play/Pause">?</button>
+          <button type="button" class="muzic-sp-btn" id="sp-next" title="Next">?</button>
+          <button type="button" class="muzic-sp-btn" id="sp-repeat" title="Repeat">??</button>
         </div>
         <div class="muzic-sp-seek-row">
           <span id="sp-cur-time">0:00</span>
@@ -3313,9 +3313,9 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         </div>
       </div>
       <div class="muzic-sp-right">
-        <button type="button" class="muzic-sp-btn" id="sp-mute" title="Volume">🔊</button>
+        <button type="button" class="muzic-sp-btn" id="sp-mute" title="Volume">??</button>
         <input type="range" class="muzic-sp-slider muzic-sp-vol" id="sp-volume" min="0" max="1" step="0.01" value="1" />
-        <button type="button" class="muzic-sp-btn" id="sp-open-fs" title="Fullscreen Player">⛶</button>
+        <button type="button" class="muzic-sp-btn" id="sp-open-fs" title="Fullscreen Player">?</button>
       </div>
     `;
 
@@ -3395,7 +3395,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       if (spThumb && info.cover && spThumb.src !== info.cover) spThumb.src = info.cover;
       if (spTitle) spTitle.textContent = info.title;
       if (spArtist) spArtist.textContent = info.artist;
-      if (spPlay) spPlay.textContent = isPlaying ? '❚❚' : '▶';
+      if (spPlay) spPlay.textContent = isPlaying ? '??' : '?';
 
       if (audioEl) {
         const cur = audioEl.currentTime || 0;
@@ -3432,17 +3432,17 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
     overlay.id = 'muzictime-fullscreen-player';
     overlay.innerHTML = `
       <div class="fs-top-actions">
-        <button type="button" id="fs-maximize-btn">⛶ Ultra Fullscreen</button>
-        <button type="button" id="fs-close-btn">✕ Close</button>
+        <button type="button" id="fs-maximize-btn">? Ultra Fullscreen</button>
+        <button type="button" id="fs-close-btn">? Close</button>
       </div>
       <div class="fs-content">
         <div class="fs-title">Now Playing</div>
         <div class="fs-artist">MuzicTime</div>
         <div class="fs-disk-slot"></div>
         <div class="fs-controls">
-          <button type="button" id="fs-prev-btn">⏮</button>
-          <button type="button" id="fs-toggle-btn">⏯</button>
-          <button type="button" id="fs-next-btn">⏭</button>
+          <button type="button" id="fs-prev-btn">?</button>
+          <button type="button" id="fs-toggle-btn">?</button>
+          <button type="button" id="fs-next-btn">?</button>
         </div>
       </div>
     `;
@@ -3454,7 +3454,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
     maxBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const isUltra = overlay.classList.toggle('ultra-fullscreen');
-      maxBtn.textContent = isUltra ? '❐ Exit Ultra' : '⛶ Ultra Fullscreen';
+      maxBtn.textContent = isUltra ? '? Exit Ultra' : '? Ultra Fullscreen';
       if (isUltra && overlay.requestFullscreen) {
         overlay.requestFullscreen().catch(() => {});
       } else if (!isUltra && document.fullscreenElement && document.exitFullscreen) {
@@ -3466,7 +3466,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
     overlay.querySelector('#fs-close-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       overlay.classList.remove('open', 'ultra-fullscreen');
-      maxBtn.textContent = '⛶ Ultra Fullscreen';
+      maxBtn.textContent = '? Ultra Fullscreen';
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
@@ -3604,9 +3604,9 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
     menu = document.createElement('div');
     menu.id = 'muzic-song-menu';
     menu.innerHTML = `
-      <button type="button" data-act="queue">➕ Add to Queue</button>
-      <button type="button" data-act="next">⏭ Play Next</button>
-      <button type="button" data-act="download">⬇ Download Song</button>
+      <button type="button" data-act="queue">? Add to Queue</button>
+      <button type="button" data-act="next">? Play Next</button>
+      <button type="button" data-act="download">? Download Song</button>
     `;
     document.body.appendChild(menu);
 
@@ -3658,7 +3658,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'muzic-dots-btn';
-      btn.textContent = '⋮';
+      btn.textContent = '?';
       btn.title = 'More options';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -3683,9 +3683,9 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
         <div style="font-weight:700;">Device Connect</div>
         <select id="muzic-compact-dev-select"></select>
         <div style="display:flex;gap:6px;justify-content:space-between;">
-          <button type="button" onclick="typeof sendRemoteCommand==='function'&&sendRemoteCommand('prev')">⏮</button>
-          <button type="button" onclick="typeof sendRemoteCommand==='function'&&sendRemoteCommand('toggle')">⏯</button>
-          <button type="button" onclick="typeof sendRemoteCommand==='function'&&sendRemoteCommand('next')">⏭</button>
+          <button type="button" onclick="typeof sendRemoteCommand==='function'&&sendRemoteCommand('prev')">?</button>
+          <button type="button" onclick="typeof sendRemoteCommand==='function'&&sendRemoteCommand('toggle')">?</button>
+          <button type="button" onclick="typeof sendRemoteCommand==='function'&&sendRemoteCommand('next')">?</button>
         </div>
       `;
       document.body.appendChild(pop);
@@ -3700,7 +3700,7 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
       btn.id = 'muzic-compact-connect-btn';
       btn.type = 'button';
       btn.className = 'muzic-sp-btn';
-      btn.textContent = '📱';
+      btn.textContent = '??';
       btn.title = 'Device Connect';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -3763,13 +3763,13 @@ body.mt-v105-in-ultra #mt-v81-center-stage {
     btn.type = 'button';
     btn.className = 'muzic-sp-btn';
     btn.title = 'Compact / Expand';
-    btn.textContent = '▾';
+    btn.textContent = '?';
     bar.classList.add('phone-collapsed');
 
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const collapsed = bar.classList.toggle('phone-collapsed');
-      btn.textContent = collapsed ? '▾' : '▴';
+      btn.textContent = collapsed ? '?' : '?';
     });
 
     btns.appendChild(btn);
@@ -3800,8 +3800,8 @@ function removeConnectElements() {
 function ensureVisibleMaximizeButtons() {
 // Label the laptop bottom-bar fullscreen button clearly
 const desktopFsBtn = document.getElementById('sp-open-fs');
-if (desktopFsBtn && desktopFsBtn.textContent.trim() === '⛶') {
-  desktopFsBtn.textContent = '⛶ Maximize';
+if (desktopFsBtn && desktopFsBtn.textContent.trim() === '?') {
+  desktopFsBtn.textContent = '? Maximize';
 }
 
 // Add a dedicated Maximize button in the always-visible phone control row
@@ -3812,7 +3812,7 @@ if (btns && !document.getElementById('sp-phone-open-fs')) {
   btn.type = 'button';
   btn.className = 'muzic-sp-btn';
   btn.title = 'Maximize Player';
-  btn.textContent = '⛶';
+  btn.textContent = '?';
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const fsTrigger = document.getElementById('sp-open-fs');
@@ -3856,10 +3856,10 @@ if (ov && maxBtn) {
     const ov = document.getElementById('muzictime-fullscreen-player');
     const maxBtn = document.getElementById('fs-maximize-btn');
     if (ov && maxBtn) {
-      maxBtn.textContent = ov.classList.contains('ultra-fullscreen') ? '❐ Exit Super' : '⛶ Super Fullscreen';
+      maxBtn.textContent = ov.classList.contains('ultra-fullscreen') ? '? Exit Super' : '? Super Fullscreen';
       maxBtn.addEventListener('click', () => {
         setTimeout(() => {
-          maxBtn.textContent = ov.classList.contains('ultra-fullscreen') ? '❐ Exit Super' : '⛶ Super Fullscreen';
+          maxBtn.textContent = ov.classList.contains('ultra-fullscreen') ? '? Exit Super' : '? Super Fullscreen';
           window.dispatchEvent(new Event('resize'));
         }, 60);
       });
@@ -4039,9 +4039,9 @@ if (!menuEl) {
   menuEl = document.createElement("div");
   menuEl.id = "mt-song-menu";
   menuEl.innerHTML = `
-    <button type="button" data-act="queue">➕ Add to queue</button>
-    <button type="button" data-act="download">⬇ Download offline</button>
-    <button type="button" data-act="about">ℹ About</button>
+    <button type="button" data-act="queue">? Add to queue</button>
+    <button type="button" data-act="download">? Download offline</button>
+    <button type="button" data-act="about">? About</button>
   `;
   document.body.appendChild(menuEl);
 
@@ -4055,7 +4055,7 @@ if (!menuEl) {
     if (act === "queue") {
       window.__muzicQueue.push(song);
       const upNext = document.getElementById("rightNextUp");
-      if (upNext) upNext.textContent = `${song.title || "Track"} — ${song.artist || ""}`;
+      if (upNext) upNext.textContent = `${song.title || "Track"} � ${song.artist || ""}`;
     } else if (act === "download") {
       if (typeof cacheAudioOffline === "function") {
         await cacheAudioOffline(song);
@@ -4134,7 +4134,7 @@ document.querySelectorAll(".song-row, .track-row, .song-item").forEach(row => {
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "mt-dots-btn";
-  btn.textContent = "⋮";
+  btn.textContent = "?";
   btn.title = "Song options";
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -4361,7 +4361,7 @@ const candidates = Array.from(document.querySelectorAll("button, [role='button']
     if (el.classList.contains("mt-fav-dots-btn") || el.id === "barLikeBtn") return false;
     const txt = (el.textContent || "").trim();
     const aria = (el.getAttribute("aria-label") || el.getAttribute("title") || "").toLowerCase();
-    return txt === "♥" || txt === "♡" || aria.includes("like") || aria.includes("fav");
+    return txt === "?" || txt === "?" || aria.includes("like") || aria.includes("fav");
   });
 
 candidates.forEach(favEl => {
@@ -4372,7 +4372,7 @@ candidates.forEach(favEl => {
   const dots = document.createElement("button");
   dots.type = "button";
   dots.className = "mt-fav-dots-btn";
-  dots.textContent = "⋮";
+  dots.textContent = "?";
   dots.title = "Song options";
   dots.addEventListener("click", (e) => {
     e.preventDefault();
@@ -4658,12 +4658,12 @@ saveToLocalFolderOrDevice(song).catch(() => {});
     sheet.id = "mt-sp-phone-sheet";
     sheet.innerHTML = `
       <div class="mt-sp-top">
-        <button type="button" class="mt-sp-icon-btn" id="mt-sp-collapse" aria-label="Close">⌄</button>
+        <button type="button" class="mt-sp-icon-btn" id="mt-sp-collapse" aria-label="Close">?</button>
         <div class="mt-sp-context">
           <span class="mt-sp-ctx-sub">Playing From MuzicTime</span>
           <span class="mt-sp-ctx-main">Now Playing</span>
         </div>
-        <button type="button" class="mt-sp-icon-btn" id="mt-sp-more" aria-label="Options">⋮</button>
+        <button type="button" class="mt-sp-icon-btn" id="mt-sp-more" aria-label="Options">?</button>
       </div>
 
       <div class="mt-sp-stage">
@@ -4678,7 +4678,7 @@ saveToLocalFolderOrDevice(song).catch(() => {});
             <div class="mt-sp-title" id="mt-sp-song-name">MuzicTime</div>
             <div class="mt-sp-author" id="mt-sp-author-name"></div>
           </div>
-          <button type="button" class="mt-sp-like-btn" id="mt-sp-fav" title="Favorite">✓</button>
+          <button type="button" class="mt-sp-like-btn" id="mt-sp-fav" title="Favorite">?</button>
         </div>
 
         <div class="mt-sp-progress">
@@ -4690,15 +4690,15 @@ saveToLocalFolderOrDevice(song).catch(() => {});
         </div>
 
         <div class="mt-sp-transport">
-          <button type="button" class="mt-sp-tbtn" id="mt-sp-mode-trigger" title="Playback mode">🔀</button>
-          <button type="button" class="mt-sp-tbtn" id="mt-sp-prev-btn" title="Previous">⏮</button>
-          <button type="button" class="mt-sp-play-circle" id="mt-sp-play-btn" title="Play/Pause">▶</button>
-          <button type="button" class="mt-sp-tbtn" id="mt-sp-next-btn" title="Next">⏭</button>
-          <button type="button" class="mt-sp-tbtn" id="mt-sp-queue-btn" title="Queue">☰</button>
+          <button type="button" class="mt-sp-tbtn" id="mt-sp-mode-trigger" title="Playback mode">??</button>
+          <button type="button" class="mt-sp-tbtn" id="mt-sp-prev-btn" title="Previous">?</button>
+          <button type="button" class="mt-sp-play-circle" id="mt-sp-play-btn" title="Play/Pause">?</button>
+          <button type="button" class="mt-sp-tbtn" id="mt-sp-next-btn" title="Next">?</button>
+          <button type="button" class="mt-sp-tbtn" id="mt-sp-queue-btn" title="Queue">?</button>
         </div>
       </div>
 
-      <div class="mt-sp-lyrics-card" id="mt-sp-lyrics-preview">MuzicTime • Live Player</div>
+      <div class="mt-sp-lyrics-card" id="mt-sp-lyrics-preview">MuzicTime � Live Player</div>
     `;
     document.body.appendChild(sheet);
 
@@ -4791,7 +4791,7 @@ saveToLocalFolderOrDevice(song).catch(() => {});
       vinylEl.classList.toggle("spinning", playing);
       vinylEl.style.animationPlayState = playing ? "running" : "paused";
     }
-    if (playEl) playEl.textContent = playing ? "❚❚" : "▶";
+    if (playEl) playEl.textContent = playing ? "??" : "?";
     if (audio && isFinite(audio.duration) && audio.duration > 0) {
       if (scrubEl) scrubEl.value = String((audio.currentTime / audio.duration) * 100);
       if (elapsedEl) elapsedEl.textContent = fmtTime(audio.currentTime);
@@ -5294,7 +5294,7 @@ setInterval(() => {
       backdrop.id = "mt-v104-about-backdrop";
       backdrop.innerHTML =
         '<div id="mt-v104-about-card" role="dialog" aria-modal="true">'
-        + '<button type="button" id="mt-v104-about-close" aria-label="Close">✕</button>'
+        + '<button type="button" id="mt-v104-about-close" aria-label="Close">?</button>'
         + '<div class="mt-v104-about-head">'
         + '<img id="mt-v104-about-cover" alt="Cover" />'
         + '<div>'
@@ -5463,7 +5463,7 @@ setInterval(() => {
       });
       stage.appendChild(btn);
     }
-    btn.textContent = stage.classList.contains("mt-v82-ultra") ? "⛶ Exit Ultra Fullscreen" : "⛶ Ultra Fullscreen";
+    btn.textContent = stage.classList.contains("mt-v82-ultra") ? "? Exit Ultra Fullscreen" : "? Ultra Fullscreen";
     return canvas;
   }
 
@@ -5479,9 +5479,9 @@ setInterval(() => {
         + '<span class="mt-v105-time" id="mt-v105-dur">0:00</span>'
         + '</div>'
         + '<div class="mt-v105-btns">'
-        + '<button type="button" class="mt-v105-btn mt-v105-step" id="mt-v105-prev" title="Previous song" aria-label="Previous song">⏮</button>'
-        + '<button type="button" class="mt-v105-btn" id="mt-v105-toggle" title="Start / Stop song" aria-label="Start / Stop song">▶</button>'
-        + '<button type="button" class="mt-v105-btn mt-v105-step" id="mt-v105-next" title="Next song" aria-label="Next song">⏭</button>'
+        + '<button type="button" class="mt-v105-btn mt-v105-step" id="mt-v105-prev" title="Previous song" aria-label="Previous song">?</button>'
+        + '<button type="button" class="mt-v105-btn" id="mt-v105-toggle" title="Start / Stop song" aria-label="Start / Stop song">?</button>'
+        + '<button type="button" class="mt-v105-btn mt-v105-step" id="mt-v105-next" title="Next song" aria-label="Next song">?</button>'
         + '</div>';
       document.body.appendChild(bar);
 
@@ -5607,7 +5607,7 @@ setInterval(() => {
         const seek = bar.querySelector("#mt-v105-seek");
         const curEl = bar.querySelector("#mt-v105-cur");
         const durEl = bar.querySelector("#mt-v105-dur");
-        if (toggle) toggle.textContent = playing ? "❚❚" : "▶";
+        if (toggle) toggle.textContent = playing ? "??" : "?";
         if (audio && isFinite(audio.duration) && audio.duration > 0) {
           if (!seeking && seek) seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
           if (!seeking && curEl) curEl.textContent = fmt(audio.currentTime);
@@ -5690,7 +5690,7 @@ if (nextUltra) {
 
 const btn = stage.querySelector("#mt-v92-top-ultra-btn");
 if (btn) {
-  btn.textContent = nextUltra ? "⛶ Exit Ultra Fullscreen" : "⛶ Ultra Fullscreen";
+  btn.textContent = nextUltra ? "? Exit Ultra Fullscreen" : "? Ultra Fullscreen";
 }
 }
 
@@ -5764,6 +5764,6 @@ init();
   setInterval(clearStuckLoading, 2500);
 })();
 </script>
-<script id="muzictime-v116-script">(async()=>{window.__muzicVersion="1.16";const hide=()=>{const g=document.getElementById("globalLoader");if(g){g.classList.remove("open");g.style.display="none";}};hide();try{const r=await fetch("/muzictime/api/collections/tracks/records?perPage=200&sort=-created",{cache:"no-store"});if(r.ok){const d=await r.json();const items=(d.items||[]).filter(x=>x&&x.id&&(x.title||x.audio));if(items.length&&typeof songs!=="undefined"){songs=items;try{localStorage.setItem("muzictime_songs_cache",JSON.stringify(songs));}catch(_){}if(typeof renderAll==="function")renderAll();}}}catch(_){}hide();setInterval(hide,1000);})();</script>
+<script id="muzictime-v116-script">(()=>{window.__muzicVersion="1.16";const hide=()=>{const g=document.getElementById("globalLoader");if(g){g.classList.remove("open");g.style.display="none";}};hide();setInterval(hide,1000);})();</script>
 </body>
 </html>
